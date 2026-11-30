@@ -9,6 +9,8 @@
 ## Implementation Completion
 
 - Before editing, inspect related callers and existing patterns; identify which types and modules own state, invariants, validation, and conversion.
+- Write functions that coordinate a workflow in terms of its major steps. Keep their order and the conditions for proceeding visible so a reader can understand the function’s purpose from its body. Name each step for what it accomplishes and place its implementation with the type or module responsible for its rules or state.
+- When a caller needs to inspect a concrete type or enum variant, identify the question the caller is answering. If the answer depends only on the inspected value, check whether that value or an existing interface should expose the answer directly. Keep decisions that depend on the caller’s current state with the caller.
 - Complete each authorized implementation stage with coherent responsibility boundaries. When types or features rule out a case, remove obsolete runtime branches and update affected callers; preserve validation at external input boundaries.
 - Before reporting completion, review the final diff and directly connected code for misplaced responsibilities, duplicate state or validation, confusing names, unnecessary forwarding functions, and preserved error handling. Fix issues within the authorized scope; do not expand into unrelated cleanup or later stages.
 - Prefer clear ownership and readable control flow over fewer lines or a smaller diff. For proposed merges or splits, assess readability first and explain a clearer alternative when appropriate.
