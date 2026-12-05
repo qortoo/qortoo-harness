@@ -13,8 +13,9 @@ git log main..HEAD --format="%B"      # full commit messages with bodies
 git status --short                    # check for uncommitted changes
 ```
 
-If there are uncommitted changes, warn the user and stop.
-If there are no commits ahead of main, stop and inform the user.
+Include pending changes that are in scope when preparing the summary. If
+there are neither in-scope changes nor commits ahead of main, stop and inform
+the user.
 
 ### Step 2 — Determine PR title and body
 
@@ -42,22 +43,29 @@ Example body structure:
 
 If there is only one commit, omit the "Commits included" section and use only its body.
 
-### Step 3 — Push and create the PR
+### Step 3 — Obtain user approval
 
-1. Check if the current branch has a remote tracking branch. If not, push it first:
+Present the changes, validation results, and proposed PR title and body to the
+user for review. Wait for explicit instruction to open the PR, including a
+draft. That instruction authorizes the required local commits and push of the
+PR branch.
+
+### Step 4 — Commit, push and create the PR
+
+1. Commit the reviewed in-scope changes if they are still pending.
+2. Push the branch if its remote head does not contain the PR commits:
    ```
    git push -u origin HEAD
    ```
 
-2. Create the PR:
+3. Create the PR:
    ```
    gh pr create --title "<title>" --body "<body>"
    ```
 
-3. Print the PR URL on success.
+4. Print the PR URL on success.
 
 ## Notes
 
 - Target branch is always `main`.
 - All content (title and body) must be in **English**.
-- Do not push or create the PR until the user confirms the proposed title and body.

@@ -50,4 +50,5 @@ For each candidate, show:
 2. One sentence explaining why this framing fits
 
 Then ask the user which one to use, or whether to adjust scope/description.
-Do not run `git commit` unless the user explicitly confirms.
+An explicit instruction to commit or open a PR authorizes the required local
+commit. Selecting a message only settles the wording.
