@@ -18,6 +18,8 @@
 
 ## Commit & Pull Request Guidelines
 
+- Create a commit only on an explicit instruction to commit or open a PR. General requests to implement, continue, or finish a task end at local review.
+- Before opening a PR, present the changes and validation results for user review. An explicit instruction to open the PR, including a draft, authorizes the required local commits and push of its branch. A standalone push and any merge require explicit authorization.
 - Use emoji + conventional messages with a specific package/module scope: `🧬feat(scope): summary`, `🪲fix(scope): summary`, `📜docs(scope): summary`, `💿CI/CD(scope): summary`, `🧩chore(scope): summary`, `🧪test(scope): summary`, `⚡perf(scope): summary`. See `/qortoo-shared:commit` for the full table.
 - Target PRs at `main` and squash-merge; the PR title/body becomes the final commit message. Include a concise summary, testing commands, and issue links where applicable. See `/qortoo-shared:pr`.
 - When behavior changes, update docs and add or adjust tests.
