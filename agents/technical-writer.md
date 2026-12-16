@@ -1,6 +1,5 @@
 ---
 description: Write or revise Qortoo public API documentation, README files, guides, and architecture or concept docs.
-codex_model: gpt-6.2-sol
 ---
 
 # Technical writer
