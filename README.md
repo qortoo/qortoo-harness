@@ -180,6 +180,7 @@ No Codex configuration is added to qortoo-bench or the SDK repositories. Regener
 Use `qortoo-shared:technical-writer` in Claude Code or `technical-writer` in
 a Codex session started from this harness. To use it in another Codex project,
 follow the user agent linking instructions above with `technical-writer.toml`.
+The Codex technical writer inherits the parent model and uses high reasoning effort.
 
 The [shared role](agents/technical-writer.md) and the Rust
 [documentation reviewer](plugins/qortoo-rust/agents/documentation-reviewer.md)
@@ -214,7 +215,9 @@ does not implement full YAML, nested structures, or multiline values. Plugin out
 must stay under `plugins/<plugin>/agents/`, and Codex outputs under `.codex/agents/`.
 Only roles in the harness's `agents/` directory participate in this generator.
 
-Model settings use these generator defaults and optional source overrides. At setup completion, record that decision in the active personal plan and review the model settings. Keep Sol for complex work; evaluate a more economical model on representative bounded tasks before changing the configuration. The pinned Codex definition takes precedence over invocation defaults, so selecting another model requires updating or selecting a different definition. There is no automatic model routing. Compare quality and total usage including retries; a lower model price does not guarantee fewer tokens.
+When neither the role nor the registry sets `codex_model`, the generator omits `model` so Codex can inherit the parent model. The benchmark agent keeps its registry pin. Reasoning effort defaults to `high` independently of model choice.
+
+At setup completion, review the model settings and record the decision in the active personal plan. For the benchmark agent, keep Sol for complex work. Before changing a pin, evaluate alternatives on representative tasks and compare quality and total usage, including retries. A pinned model takes precedence over invocation defaults.
 
 ## Personal workspace convention
 

@@ -22,6 +22,20 @@ Follow the target repository's conventions for placement, formatting, and checks
   development chronology in plans or change records. Label measurements and
   version-specific statements with the applicable conditions.
 
+## Plain language
+
+- Choose the structure and level of detail that help readers answer their questions. Remove repetition, explain non-obvious decisions and use examples, tables or diagrams when they make the explanation clearer.
+- Prefer familiar words and concise, natural sentences. Name the actor when it helps readers follow the action. Keep precise technical terms and explain them when needed. Never sacrifice accuracy for brevity.
+- Keep related causes, conditions and consequences together. For example, describe a lookup as O(1) on average when the bound depends on that condition.
+- When editing for readability, preserve the original language, facts, names, numbers, identifiers, file paths and link targets. Keep distinctions such as “may” and “must”. Flag suspected factual errors separately. Leave fenced code blocks and YAML front matter unchanged.
+- Reorganize material when it helps the reader. Update affected links if anchors change. If the user requests wording changes only, preserve the existing headings, lists, tables and document structure.
+
+## Markdown line breaks
+
+- Keep related sentences together in one paragraph. Start a new paragraph with a blank line when the topic or perspective changes.
+- Write each paragraph on one source line, including paragraphs in list items. Let the editor wrap text to fit the screen. Avoid fixed character or sentence counts.
+- Preserve intentional hard breaks. Keep each table row on one line and leave code blocks and YAML front matter intact.
+
 ## Public API reference
 
 - Start with a short summary of what the API does. For Rust, use `///` for
